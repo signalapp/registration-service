@@ -40,6 +40,10 @@ public class WriteInfobipDefaultPricesToBigTableClient implements Runnable {
       description = "Column name to use for prices")
   private String priceColumnName;
 
+  // Warn when a configured price is less than this threshold. This may indicate a configuration error.
+  private static final BigDecimal MIN_PLAUSIBLE_PRICE_USD = new BigDecimal("0.00001");
+
+
   private final BigtableInfobipDefaultSmsPricesRepository repository;
 
   @Inject
@@ -57,7 +61,13 @@ public class WriteInfobipDefaultPricesToBigTableClient implements Runnable {
           .parse(new FileReader(csvFile))
           .stream()
           .filter(record -> record.get(keyColumnName) != null && record.get(priceColumnName) != null)
-          .map(record -> new KeyAndPrice(record.get(keyColumnName), new BigDecimal(record.get(priceColumnName))));
+          .map(record -> new KeyAndPrice(record.get(keyColumnName), new BigDecimal(record.get(priceColumnName))))
+          .peek(keyAndPrice -> {
+            if (keyAndPrice.price().compareTo(MIN_PLAUSIBLE_PRICE_USD) < 0) {
+              System.err.printf("Implausibly low price for key %s: %s\n",
+                  keyAndPrice.key(), keyAndPrice.price().toPlainString());
+            }
+          });
 
       repository.storeDefaultPrices(keyAndPrices);
 

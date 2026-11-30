@@ -28,12 +28,19 @@ import org.signal.registration.analytics.AttemptPendingAnalysis;
 import org.signal.registration.analytics.AttemptPendingAnalysisRepository;
 import org.signal.registration.analytics.Money;
 import org.signal.registration.sender.sinch.classic.SinchSmsSender;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import reactor.core.scheduler.Scheduler;
 
 
 @Singleton
 @Requires(notEnv = Environment.TEST)
 public class SinchSmsAttemptAnalyzer extends AbstractAttemptAnalyzer {
+
+  private static final Logger logger = LoggerFactory.getLogger(SinchSmsAttemptAnalyzer.class);
+
+  // Warn when a configured price is less than this threshold. This may indicate a configuration error.
+  private static final BigDecimal MIN_PLAUSIBLE_PRICE_USD = new BigDecimal("0.00001");
 
   private final SinchPriceSheetSupplier priceSheetSupplier;
   private Map<String, Money> regionToPrice;
@@ -82,6 +89,11 @@ public class SinchSmsAttemptAnalyzer extends AbstractAttemptAnalyzer {
       throw new UncheckedIOException("Failed to parse sinch pricing CSV", e);
     }
 
+    regionToPrice.forEach((region, price) -> {
+      if (price.amount().compareTo(MIN_PLAUSIBLE_PRICE_USD) < 0) {
+        logger.error("Sinch price sheet had an implausibly low price for region {}: ${}", region, price.amount().toPlainString());
+      }
+    });
   }
 
   @Override
