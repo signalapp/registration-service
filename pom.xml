@@ -53,7 +53,7 @@
     <jspecify.version>1.0.1</jspecify.version>
 
     <!-- Note: always use the multi-arch manifest *LIST* here; see https://hub.docker.com/_/eclipse-temurin -->
-    <docker.image>eclipse-temurin:27-jre-resolute@sha256:16a0cae9bfb17ab4257ac64e3d7585fc49233e7bdf3d376c4545289eaf193929</docker.image>
+    <docker.image>eclipse-temurin:27-jre-resolute@sha256:77d7c68160187e019386a0f8e25adf8738eb7aa176b4dddfe8f3ec786449065d</docker.image>
   </properties>
 
   <repositories>
@@ -555,7 +555,6 @@
           <container>
             <jvmFlags>
               <jvmFlag>-XX:MaxRAMPercentage=75</jvmFlag>
-              <jvmFlag>-XX:-UseBASE64Intrinsics</jvmFlag>
             </jvmFlags>
 
             <!-- Because we have two executable classes (the service itself and the CLI), we need to specify which
