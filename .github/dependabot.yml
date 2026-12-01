@@ -10,6 +10,8 @@ updates:
       # Dependency convergence fixes, pinned to specific versions
       - dependency-name: "io.grpc:grpc-bom"
       - dependency-name: "com.google.api:gax-bom"
+      - dependency-name: "io.opentelemetry:opentelemetry-bom"
+      - dependency-name: "io.opentelemetry:opentelemetry-bom-alpha"
       - dependency-name: "org.apache.httpcomponents.core5:httpcore5"
       - dependency-name: "jakarta.activation:jakarta.activation-api"
       - dependency-name: "commons-io:commons-io"
