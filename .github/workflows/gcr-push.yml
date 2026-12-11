@@ -43,5 +43,6 @@ jobs:
       - name: Build and push container image
         run: |
           ./mvnw -e -B deploy \
+            -Psignalapp-java-image \
             -Dpackaging=docker \
             -Djib.to.image="${{ inputs.registry_login_server }}/registration-service:${GITHUB_REF_NAME}"
