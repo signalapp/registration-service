@@ -15,7 +15,7 @@
   <parent>
     <groupId>io.micronaut.platform</groupId>
     <artifactId>micronaut-parent</artifactId>
-    <version>5.2.8</version>
+    <version>5.2.10</version>
   </parent>
 
   <properties>
@@ -91,7 +91,7 @@
       <dependency>
         <groupId>com.google.cloud</groupId>
         <artifactId>libraries-bom</artifactId>
-        <version>26.94.0</version>
+        <version>26.96.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -239,7 +239,7 @@
     <dependency>
       <groupId>com.googlecode.libphonenumber</groupId>
       <artifactId>libphonenumber</artifactId>
-      <version>9.0.44</version>
+      <version>9.0.45</version>
     </dependency>
 
     <dependency>
@@ -265,7 +265,7 @@
     <dependency>
       <groupId>com.twilio.sdk</groupId>
       <artifactId>twilio</artifactId>
-      <version>13.2.1</version>
+      <version>13.3.0</version>
     </dependency>
 
     <!-- Required at runtime by httpclient 4 (via Google Cloud libraries), which those libraries exclude -->
