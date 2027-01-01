@@ -15,7 +15,7 @@
   <parent>
     <groupId>io.micronaut.platform</groupId>
     <artifactId>micronaut-parent</artifactId>
-    <version>5.2.8</version>
+    <version>5.2.11</version>
   </parent>
 
   <properties>
@@ -33,7 +33,7 @@
     <!-- the latest 4.x should be fine https://central.sonatype.com/artifact/com.google.protobuf/protobuf-java/versions -->
     <protobuf.version>4.35.1</protobuf.version>
 
-    <jackson2.version>2.23.0</jackson2.version>
+    <jackson2.version>2.23.1</jackson2.version>
 
     <!-- micronaut-parent overrides -->
 
@@ -91,7 +91,7 @@
       <dependency>
         <groupId>com.google.cloud</groupId>
         <artifactId>libraries-bom</artifactId>
-        <version>26.94.0</version>
+        <version>26.97.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -239,7 +239,7 @@
     <dependency>
       <groupId>com.googlecode.libphonenumber</groupId>
       <artifactId>libphonenumber</artifactId>
-      <version>9.0.44</version>
+      <version>9.0.46</version>
     </dependency>
 
     <dependency>
@@ -265,7 +265,7 @@
     <dependency>
       <groupId>com.twilio.sdk</groupId>
       <artifactId>twilio</artifactId>
-      <version>13.2.1</version>
+      <version>13.3.1</version>
     </dependency>
 
     <!-- Required at runtime by httpclient 4 (via Google Cloud libraries), which those libraries exclude -->
@@ -524,7 +524,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-enforcer-plugin</artifactId>
-        <version>3.7.0</version>
+        <version>3.8.0</version>
 
         <executions>
           <execution>
